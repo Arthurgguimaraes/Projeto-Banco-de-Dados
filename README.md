@@ -36,13 +36,13 @@ O esquema relacional é composto por **10 tabelas**, com chaves primárias, estr
 Exemplos de saída gerados pelas consultas analíticas com os dados de demonstração:
 
 ### 1. Tempo total de estudo por disciplina
-![Tempo Total de Estudo por Disciplina](./gráfico_consulta_1.png)
+![Tempo Total de Estudo por Disciplina](./grafico_consulta_1.png)
 
 ### 2. Desempenho médio por método de estudo
 ![Desempenho Médio por Método de Estudo](./grafico_consulta_2.png)
 
 ### 3. Proporção de flashcards por disciplina
-![Proporção de Flashcards por Disciplina](./gráfico_consulta_3.png)
+![Proporção de Flashcards por Disciplina](./grafico_consulta_3.png)
 
 ## Tecnologias Utilizadas
 
