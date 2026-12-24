@@ -1,0 +1,40 @@
+--consulta 1 Tempo total de estudo por disciplina Gráfico recomendado: barras, com disciplina no eixo X e tempo_total_minutos no eixo Y.
+SELECT 
+    disc.nome AS disciplina,
+    COUNT(sess.id_sessao) AS total_sessoes_concluidas,
+    SUM(sess.tempo_min) AS tempo_total_minutos
+FROM DISCIPLINA AS disc
+INNER JOIN TOPICO AS topi 
+    ON disc.id_disciplina = topi.id_disciplina
+INNER JOIN SESSAO_ESTUDO AS sess 
+    ON topi.id_topico = sess.id_topico
+WHERE sess.status = 'Concluída'
+GROUP BY disc.nome
+ORDER BY tempo_total_minutos DESC;
+
+--consulta 2 Desempenho médio por método de estudo Gráfico recomendado: barras, com metodo_estudo no eixo X e media_nota no eixo Y.
+SELECT 
+    met.nome AS metodo_estudo,
+    COUNT(des.id_desempenho) AS total_avaliacoes,
+    ROUND(AVG(des.nota), 2) AS media_nota,
+    SUM(des.acertos) AS total_acertos,
+    SUM(des.erros) AS total_erros
+FROM METODO_ESTUDO AS met
+INNER JOIN SESSAO_ESTUDO AS sess 
+    ON met.id_metodo = sess.id_metodo
+INNER JOIN DESEMPENHO AS des 
+    ON sess.id_sessao = des.id_sessao
+GROUP BY met.nome
+ORDER BY media_nota DESC;
+
+--consulta 3 Quantidade de flashcards por disciplina Gráfico recomendado: barras, com disciplina no eixo X e total_flashcards no eixo Y.
+SELECT 
+    disc.nome AS disciplina,
+    COUNT(flash.id_flashcard) AS total_flashcards
+FROM DISCIPLINA AS disc
+INNER JOIN TOPICO AS topi 
+    ON disc.id_disciplina = topi.id_disciplina
+INNER JOIN FLASHCARD AS flash 
+    ON topi.id_topico = flash.id_topico
+GROUP BY disc.nome
+ORDER BY total_flashcards DESC;

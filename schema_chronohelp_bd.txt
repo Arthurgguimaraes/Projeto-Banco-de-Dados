@@ -1,0 +1,112 @@
+-- 1. Usuários do sistema
+CREATE TABLE USUARIO (
+    id_usuario integer PRIMARY KEY NOT NULL,
+    nome varchar(100) NOT NULL,
+    email varchar(100) NOT NULL,
+    UNIQUE(email)
+);
+
+-- 2. Disciplinas cadastradas pelo usuário
+CREATE TABLE DISCIPLINA (
+    id_disciplina integer PRIMARY KEY NOT NULL,
+    id_usuario integer NOT NULL,
+    nome varchar(100) NOT NULL,
+    professor varchar(100),
+    semestre varchar(20),
+    FOREIGN KEY(id_usuario) REFERENCES USUARIO (id_usuario)
+);
+
+-- 3. Tópicos/conteúdos pertencentes a uma disciplina
+CREATE TABLE TOPICO (
+    id_topico integer PRIMARY KEY NOT NULL,
+    id_disciplina integer NOT NULL,
+    titulo varchar(100) NOT NULL,
+    descricao text,
+    FOREIGN KEY(id_disciplina) REFERENCES DISCIPLINA (id_disciplina)
+);
+
+-- 4. Métodos de estudo disponíveis no sistema
+CREATE TABLE METODO_ESTUDO (
+    id_metodo integer PRIMARY KEY NOT NULL,
+    nome varchar(50) NOT NULL,
+    descricao text,
+    CHECK (nome in ('Pomodoro', 'Repetição Espaçada', 'Leitura Ativa', 'Resumo', 'Exercícios'))
+);
+
+-- 5. Cronograma geral criado pelo usuário
+CREATE TABLE CRONOGRAMA (
+    id_cronograma integer PRIMARY KEY NOT NULL,
+    id_usuario integer NOT NULL,
+    nome varchar(100) NOT NULL,
+    data_inicio date NOT NULL,
+    data_fim date,
+    FOREIGN KEY(id_usuario) REFERENCES USUARIO (id_usuario),
+    CHECK (data_fim IS NULL OR data_fim >= data_inicio)
+);
+
+-- 6. Itens planejados dentro de um cronograma
+CREATE TABLE ITEM_CRONOGRAMA (
+    id_item integer PRIMARY KEY NOT NULL,
+    id_cronograma integer NOT NULL,
+    id_topico integer NOT NULL,
+    data_estudo date NOT NULL,
+    hora_inicio time,
+    hora_fim time,
+    FOREIGN KEY(id_cronograma) REFERENCES CRONOGRAMA (id_cronograma),
+    FOREIGN KEY(id_topico) REFERENCES TOPICO (id_topico),
+    CHECK (hora_fim IS NULL OR hora_inicio IS NULL OR hora_fim > hora_inicio)
+);
+
+-- 7. Sessões de estudo realizadas ou planejadas
+CREATE TABLE SESSAO_ESTUDO (
+    id_sessao integer PRIMARY KEY NOT NULL,
+    id_usuario integer NOT NULL,
+    id_topico integer NOT NULL,
+    id_metodo integer NOT NULL,
+    data_sessao date NOT NULL,
+    tempo_min integer NOT NULL,
+    status varchar(20) NOT NULL,
+    observacao text,
+    FOREIGN KEY(id_usuario) REFERENCES USUARIO (id_usuario),
+    FOREIGN KEY(id_topico) REFERENCES TOPICO (id_topico),
+    FOREIGN KEY(id_metodo) REFERENCES METODO_ESTUDO (id_metodo),
+    CHECK (tempo_min > 0),
+    CHECK (status in ('Planejada', 'Concluída', 'Cancelada'))
+);
+
+-- 8. Conteúdos gerados por IA, como resumos e conjuntos de flashcards
+CREATE TABLE CONTEUDO_IA (
+    id_conteudo integer PRIMARY KEY NOT NULL,
+    id_topico integer NOT NULL,
+    tipo varchar(30) NOT NULL,
+    prompt text NOT NULL,
+    resultado text NOT NULL,
+    FOREIGN KEY(id_topico) REFERENCES TOPICO (id_topico),
+    CHECK (tipo in ('Resumo', 'Flashcards', 'Plano de Estudo'))
+);
+
+-- 9. Flashcards associados a conteúdos gerados por IA ou criados manualmente
+CREATE TABLE FLASHCARD (
+    id_flashcard integer PRIMARY KEY NOT NULL,
+    id_topico integer NOT NULL,
+    id_conteudo integer,
+    pergunta text NOT NULL,
+    resposta text NOT NULL,
+    FOREIGN KEY(id_topico) REFERENCES TOPICO (id_topico),
+    FOREIGN KEY(id_conteudo) REFERENCES CONTEUDO_IA (id_conteudo)
+);
+
+-- 10. Desempenho do estudante em uma sessão de estudo
+CREATE TABLE DESEMPENHO (
+    id_desempenho integer PRIMARY KEY NOT NULL,
+    id_sessao integer NOT NULL,
+    nota numeric(4,2),
+    acertos integer,
+    erros integer,
+    dificuldade varchar(20),
+    FOREIGN KEY(id_sessao) REFERENCES SESSAO_ESTUDO (id_sessao),
+    CHECK (nota IS NULL OR (nota >= 0 AND nota <= 10)),
+    CHECK (acertos IS NULL OR acertos >= 0),
+    CHECK (erros IS NULL OR erros >= 0),
+    CHECK (dificuldade IS NULL OR dificuldade in ('Fácil', 'Média', 'Difícil'))
+);

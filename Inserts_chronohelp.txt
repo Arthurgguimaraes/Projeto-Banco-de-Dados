@@ -1,0 +1,85 @@
+INSERT INTO USUARIO (id_usuario, nome, email) VALUES
+    (1, 'Arthur Garcia', 'arthur@email.com'),
+    (2, 'Mariana Souza', 'mariana@email.com'),
+    (3, 'Pedro Almeida', 'pedro@email.com');
+
+
+INSERT INTO DISCIPLINA (id_disciplina, id_usuario, nome, professor, semestre) VALUES
+    (1, 1, 'Banco de Dados', 'Alexandre Gonçalves', '2026.1'),
+    (2, 1, 'Programação em Python', 'Carla Martins', '2026.1'),
+    (3, 1, 'Estruturas de Dados', 'Rafael Pereira', '2026.1'),
+    (4, 2, 'Engenharia de Software', 'Fernanda Lima', '2026.1'),
+    (5, 2, 'Inteligência Artificial', 'João Ribeiro', '2026.1'),
+    (6, 3, 'Redes de Computadores', 'Patrícia Costa', '2026.1');
+
+INSERT INTO TOPICO (id_topico, id_disciplina, titulo, descricao) VALUES
+    (1, 1, 'Modelo Entidade-Relacionamento', 'Conceitos de entidades, atributos e relacionamentos.'),
+    (2, 1, 'Modelo Relacional', 'Transformação do modelo conceitual para tabelas.'),
+    (3, 1, 'SQL DDL e DML', 'Comandos CREATE, INSERT, UPDATE, DELETE e SELECT.'),
+    (4, 2, 'Funções em Python', 'Criação e uso de funções.'),
+    (5, 2, 'Conexão com PostgreSQL', 'Uso de bibliotecas para conectar Python ao banco.'),
+    (6, 3, 'Listas e Pilhas', 'Estruturas lineares e operações básicas.'),
+    (7, 3, 'Árvores Binárias', 'Estrutura hierárquica e percursos.'),
+    (8, 4, 'Requisitos de Software', 'Levantamento e documentação de requisitos.'),
+    (9, 4, 'Casos de Uso', 'Representação das interações entre usuário e sistema.'),
+    (10, 5, 'LLMs', 'Uso de modelos de linguagem em aplicações.'),
+    (11, 5, 'Embeddings', 'Representação vetorial de textos.'),
+    (12, 6, 'Modelo OSI', 'Camadas e funções do modelo OSI.');
+
+INSERT INTO METODO_ESTUDO (id_metodo, nome, descricao) VALUES
+    (1, 'Pomodoro', 'Estudo dividido em blocos de foco com pequenas pausas.'),
+    (2, 'Repetição Espaçada', 'Revisões programadas para reforçar a memorização.'),
+    (3, 'Leitura Ativa', 'Leitura com anotações, perguntas e marcações.'),
+    (4, 'Resumo', 'Produção de resumos sobre o conteúdo estudado.'),
+    (5, 'Exercícios', 'Resolução de questões e atividades práticas.');
+
+INSERT INTO CRONOGRAMA (id_cronograma, id_usuario, nome, data_inicio, data_fim) VALUES
+    (1, 1, 'Cronograma Banco de Dados', '2026-06-01', '2026-06-28'),
+    (2, 1, 'Revisão Programação', '2026-06-10', '2026-07-05'),
+    (3, 2, 'Estudos Engenharia e IA', '2026-06-03', '2026-07-10'),
+    (4, 3, 'Revisão Redes', '2026-06-05', '2026-06-30');
+
+INSERT INTO ITEM_CRONOGRAMA (id_item, id_cronograma, id_topico, data_estudo, hora_inicio, hora_fim) VALUES
+    (1, 1, 1, '2026-06-03', '19:00', '20:00'),
+    (2, 1, 2, '2026-06-05', '19:00', '20:30'),
+    (3, 1, 3, '2026-06-08', '18:30', '20:00'),
+    (4, 2, 4, '2026-06-12', '14:00', '15:00'),
+    (5, 2, 5, '2026-06-15', '14:00', '15:30'),
+    (6, 3, 8, '2026-06-07', '09:00', '10:00'),
+    (7, 3, 10, '2026-06-09', '10:00', '11:30'),
+    (8, 3, 11, '2026-06-11', '10:00', '11:00'),
+    (9, 4, 12, '2026-06-10', '20:00', '21:00'),
+    (10, 1, 1, '2026-06-14', '16:00', '17:00');
+
+INSERT INTO SESSAO_ESTUDO (id_sessao, id_usuario, id_topico, id_metodo, data_sessao, tempo_min, status, observacao) VALUES
+    (1, 1, 1, 1, '2026-06-03', 50, 'Concluída', 'Estudo inicial sobre entidades e relacionamentos.'),
+    (2, 1, 2, 4, '2026-06-05', 80, 'Concluída', 'Resumo sobre tabelas, chaves primárias e estrangeiras.'),
+    (3, 1, 3, 5, '2026-06-08', 90, 'Concluída', 'Prática com comandos SQL.'),
+    (4, 1, 4, 1, '2026-06-12', 50, 'Concluída', 'Revisão de funções em Python.'),
+    (5, 1, 5, 5, '2026-06-15', 75, 'Planejada', 'Praticar conexão com PostgreSQL.'),
+    (6, 2, 8, 3, '2026-06-07', 60, 'Concluída', 'Leitura sobre requisitos funcionais.'),
+    (7, 2, 10, 4, '2026-06-09', 80, 'Concluída', 'Resumo sobre aplicações com LLMs.'),
+    (8, 2, 11, 2, '2026-06-11', 45, 'Planejada', 'Revisar embeddings.'),
+    (9, 3, 12, 3, '2026-06-10', 55, 'Concluída', 'Leitura sobre as camadas do modelo OSI.'),
+    (10, 1, 1, 2, '2026-06-14', 40, 'Cancelada', 'Sessão cancelada por falta de tempo.');
+
+INSERT INTO FLASHCARD (id_flashcard, id_topico, id_conteudo, pergunta, resposta) VALUES
+    (1, 1, NULL, 'O que é uma entidade em um modelo ER?', 'É um objeto ou conceito do mundo real que pode ser identificado no sistema.'),
+    (2, 1, NULL, 'O que é um relacionamento?', 'É uma associação entre duas ou mais entidades.'),
+    (3, 2, NULL, 'O que é uma chave primária?', 'É o atributo que identifica de forma única cada registro de uma tabela.'),
+    (4, 2, NULL, 'O que é uma chave estrangeira?', 'É um atributo que referencia a chave primária de outra tabela.'),
+    (5, 3, NULL, 'Qual comando SQL cria uma tabela?', 'CREATE TABLE.'),
+    (6, 3, NULL, 'Qual comando SQL altera dados já cadastrados?', 'UPDATE.'),
+    (7, 4, NULL, 'Para que serve uma função em Python?', 'Para organizar e reutilizar blocos de código.'),
+    (8, 10, NULL, 'O que é um LLM?', 'É um modelo de linguagem treinado para compreender e gerar texto.'),
+    (9, 11, NULL, 'O que são embeddings?', 'São representações numéricas de dados, como textos, em formato vetorial.'),
+    (10, 12, NULL, 'Quantas camadas possui o modelo OSI?', 'Sete camadas.');
+
+INSERT INTO DESEMPENHO (id_desempenho, id_sessao, nota, acertos, erros, dificuldade) VALUES
+    (1, 1, 8.50, 8, 2, 'Média'),
+    (2, 2, 9.00, 9, 1, 'Fácil'),
+    (3, 3, 7.50, 7, 3, 'Média'),
+    (4, 4, 8.00, 8, 2, 'Fácil'),
+    (5, 6, 7.00, 6, 4, 'Difícil'),
+    (6, 7, 8.75, 9, 1, 'Média'),
+    (7, 9, 6.50, 6, 4, 'Difícil');
