@@ -13,9 +13,7 @@ venv/
 Thumbs.db
 
 # Arquivos e pastas locais que não devem ir para o GitHub
-Projeto_Final_Banco_De_Dados_Arthur_Garcia_Caio_Ribeiro.pdf
-Trabalho_Final_Banco_De_Dados_Arthur_Garcia_Caio_Ribeiro.pdf
-Trabalho_Final_Banco_De_Dados_Arthur_Garcia_Caio_Ribeiro.zip
+*.pdf
 chronohelp_postgres_antigo.py
-modelo_conceitual_chronohelp.jpg
-modelo_logico_chronohelp.jpg
+*.jpg
+*.zip
